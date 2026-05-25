@@ -1,0 +1,19 @@
+{
+  "name": "ctrim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Trim conversation JSON to a token ceiling by dropping oldest turns.",
+  "author": "Tessa Brooks",
+  "license": "MIT",
+  "bin": {
+    "ctrim": "src/cli.ts"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/trim.test.ts"
+  }
+}
