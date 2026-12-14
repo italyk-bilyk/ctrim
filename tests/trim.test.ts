@@ -23,6 +23,17 @@ test("normalizeConversation accepts arrays and objects", () => {
   assert.throws(() => normalizeConversation({ nope: true }));
 });
 
+test("conversationTokens counts overhead per message", () => {
+  assert.equal(conversationTokens([turn("user", "abcd")]), 5);
+});
+
+test("trimConversation leaves a conversation that already fits untouched", () => {
+  const conversation = { messages: [turn("user", "abcd")] };
+  const report = trimConversation(conversation, { maxTokens: 100 });
+  assert.equal(report.dropped, 0);
+  assert.equal(report.tokensBefore, report.tokensAfter);
+});
+
 test("trimConversation drops the oldest turn first", () => {
   const conversation = {
     messages: [turn("user", "a".repeat(40)), turn("assistant", "b".repeat(40)), turn("user", "c".repeat(40))],
